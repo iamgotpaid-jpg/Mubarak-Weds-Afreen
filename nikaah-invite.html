@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dawat-e-Nikah</title>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(to bottom, #fff0f6, #ffffff);
+      font-family: Arial, sans-serif;
+      color: #444;
+      text-align: center;
+      padding-bottom: 40px;
+    }
+    header h1 {
+      font-size: 2.2rem;
+      color: #c2185b;
+      margin: 0;
+    }
+    header p {
+      margin-top: 8px;
+      color: #555;
+    }
+    .quran {
+      margin-top: 12px;
+      color: #c2185b;
+      font-weight: 600;
+    }
+    .couple {
+      margin-top: 14px;
+      line-height: 1.4;
+      font-size: 1.05rem;
+      color: #333;
+    }
+    .countdown {
+      margin: 20px 0;
+    }
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+    .card {
+      background: #fff;
+      max-width: 580px;
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid #f8bbd0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 20px;
+      margin: auto;
+    }
+    footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid #eee;
+    }
+    footer p {
+      margin: 6px 0;
+      font-size: 0.85rem;
+      color: #999;
+    }
+    .notice {
+      background: #fff3e0;
+      color: #e65100;
+      padding: 10px;
+      margin-bottom: 16px;
+      border: 1px solid #ffcc80;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="notice">📜 This is your Nikaah Invitation file. Please open with a browser.</div>
+
+  <header>
+    <h1>Dawat - e - Nikah</h1>
+    <p><em>In the name of Allah, the Most Gracious, the Most Merciful</em></p>
+    <p class="quran">Al - Quran (78:8) "And We created you in pairs" - وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
+    <p>Mrs. Halima Bi Abdul Gani Barmare.<br>Request the Honor of your presence at their grandson Nikah</p>
+    <div class="couple">
+      <strong>Mubarak</strong><br>
+      (S/O Late. Zehra Bi Rauf Ali Barmare)<br>
+      <em>weds</em><br>
+      <strong>Afreen</strong><br>
+      (D/o Mohd. Umar Hussain Gore)
+    </div>
+  </header>
+
+  <section class="countdown">
+    <h2 style="font-size: 1.1rem; color: #e91e63;">Countdown to the Big Day</h2>
+    <div id="timer" class="timer"></div>
+  </section>
+
+  <main>
+    <div class="card">
+      <h3 style="color: #c2185b; margin-top: 0;">Insha Allah</h3>
+      <p>Thursday, 28th August 2025</p>
+      <p>⏰ Nikah: 11:00 AM</p>
+      <p>📍 AMAN COMPLEX MASJID.<br>Aman Complex, Shivaji Nagar, Dargah Road,<br>Amrut Nagar, Mumbra-400612.</p>
+      <p>📞 +91 86556 41718</p>
+      <p style="margin-top: 12px; font-size: 0.95rem; color: #666;">With best compliments from Barmare & Gore Family, All relatives & friends.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>Hosted with ❤️ by Rauf Ali Barmare & Mohd. Umar Hussain Gore & Family</p>
+    <p>© All rights reserved | Crafted by Shahalam Khan</p>
+  </footer>
+
+  <script>
+    const weddingDate = new Date("2025-08-28T11:00:00").getTime();
+    const timerElement = document.getElementById("timer");
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if (distance <= 0) {
+        timerElement.innerHTML = "<span style='color:#1b5e20;font-weight:700;'>Alhamdulillah Nikah has begun — please be seated</span>";
+        clearInterval(interval);
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      timerElement.innerHTML = `
+        <div>${days}d</div>
+        <div>${hours}h</div>
+        <div>${minutes}m</div>
+        <div>${seconds}s</div>
+      `;
+    }
+
+    updateCountdown();
+    const interval = setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
